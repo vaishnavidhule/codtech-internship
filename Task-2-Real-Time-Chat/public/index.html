@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Real-Time Chat</title>
+</head>
+<body>
+
+<h2>Real-Time Chat App</h2>
+
+<ul id="messages"></ul>
+
+<input id="msg" placeholder="Type message..." />
+<button onclick="sendMessage()">Send</button>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    const socket = io();
+
+    function sendMessage() {
+        const msg = document.getElementById("msg").value;
+        socket.emit("chat message", msg);
+        document.getElementById("msg").value = "";
+    }
+
+    socket.on("chat message", function(msg) {
+        const li = document.createElement("li");
+        li.innerText = msg;
+        document.getElementById("messages").appendChild(li);
+    });
+</script>
+
+</body>
+</html>
+
+
+
